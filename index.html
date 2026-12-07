@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CCH Grants Command Center</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #f7f5f0; font: 16px system-ui, sans-serif; color: #12203a; }
+  #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #f7f5f0; }
+  #wake { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 0 1rem; background: #f7f5f0; z-index: 2; }
+  #wake.done { display: none; }
+  #wake h1 { margin: 0; font-size: 22px; }
+  #wake p { margin: 0; color: #5b6572; max-width: 30rem; line-height: 1.5; }
+  #wake a { color: #0b5cab; }
+  #slow { visibility: hidden; }
+  .spin { width: 28px; height: 28px; border: 3px solid #d8d3c7; border-top-color: #12203a; border-radius: 50%; animation: s 0.9s linear infinite; }
+  @keyframes s { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div id="wake">
+  <div class="spin" aria-hidden="true"></div>
+  <h1>CCH Grants Command Center</h1>
+  <p>Opening the app. The first load of the day can take up to a minute while the server wakes up.</p>
+  <p id="slow">Still waiting? <a id="direct" href="https://grants-mheo.onrender.com" target="_blank" rel="noopener">Open the app in a new tab</a>.</p>
+</div>
+<iframe id="app" title="CCH Grants Command Center" src="https://grants-mheo.onrender.com"
+        allow="clipboard-write; fullscreen" referrerpolicy="strict-origin"></iframe>
+<noscript><p style="position:relative;z-index:3;padding:1rem"><a href="https://grants-mheo.onrender.com">Open the CCH Grants Command Center</a></p></noscript>
+<script>
+  var f = document.getElementById('app'), w = document.getElementById('wake');
+  f.addEventListener('load', function () { w.className = 'done'; });
+  setTimeout(function () { document.getElementById('slow').style.visibility = 'visible'; }, 20000);
+</script>
+</body>
+</html>
