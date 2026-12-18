@@ -1,0 +1,119 @@
+{
+  "_note": "Smartsheet sheet IDs for the app (all in folder 8534282714015620). IDs are not secret (access still needs the API token). Override with the SHEET_IDS env var if needed.",
+  "grants": {
+    "id": "4077317740777348",
+    "permalink": "https://app.smartsheet.com/sheets/gvHwcFH3pcvWM3QVJ7wWGHmvHPhRJQpHFvVM6gx1"
+  },
+  "tasks": {
+    "id": "7892631679094660",
+    "permalink": "https://app.smartsheet.com/sheets/Rfq4XG9HP28G7vf77XMF28Vq5F62W8rvQp33mCW1"
+  },
+  "boardmeetings": {
+    "id": "8874246454595460",
+    "permalink": "https://app.smartsheet.com/sheets/PH8vJ473gc868vCMV69C37F7grj3v5wWQ8vv6QH1"
+  },
+  "positions": {
+    "id": "1145727683350404",
+    "permalink": "https://app.smartsheet.com/sheets/2rrP94p7c8CfQP54CJmmV68Hq8wqcGRJVjRvwPj1"
+  },
+  "requests": {
+    "id": "5705934979682180",
+    "permalink": "https://app.smartsheet.com/sheets/Gh8h2xCM2wGMRqHjvrW8wr2cMwV4V5r6VVvr8xW1"
+  },
+  "risks": {
+    "id": "4019713639403396",
+    "permalink": "https://app.smartsheet.com/sheets/gmgvWVwGjP9vGpCcfcRPhgcVwrfwGgp645R8JwP1"
+  },
+  "settings": {
+    "id": "1569211458736004",
+    "permalink": "https://app.smartsheet.com/sheets/2ChgWpGHCHVm6M4Mpf8Xw8qqgXhMhXmJ8qpm9791"
+  },
+  "budgetlines": {
+    "id": "78153432387460",
+    "permalink": "https://app.smartsheet.com/sheets/qHR2G34gVpPH6vCMVCfQJWxwWrGCGCpq75jjVjG1"
+  },
+  "invoices": {
+    "id": "7533460743999364",
+    "permalink": "https://app.smartsheet.com/sheets/cqw5RPXWxcpJMfHCPgHrVrW3ww6xR5w9XCrcqMQ1"
+  },
+  "drawdowns": {
+    "id": "1462496350084",
+    "permalink": "https://app.smartsheet.com/sheets/888M7WP3PF3rjfHgq7J9MwJc36FqV7MH7pFpWRH1"
+  },
+  "timeeffort": {
+    "id": "6072811086106500",
+    "permalink": "https://app.smartsheet.com/sheets/R3MGHr74gq7RgvQQcG3pmH4ffC3qhc6rCpmJXg81"
+  },
+  "reports": {
+    "id": "7531193001267076",
+    "permalink": "https://app.smartsheet.com/sheets/vr2P9gPVv3Hc79Xx58cqFp49mcFJ55m7QQrvFpw1"
+  },
+  "measures": {
+    "id": "534107160530820",
+    "permalink": "https://app.smartsheet.com/sheets/mqfm9jRmJFCX4w6x3J5Pj5PfRm93MFchwc2M37J1"
+  },
+  "amendments": {
+    "id": "3558176453775236",
+    "permalink": "https://app.smartsheet.com/sheets/284xpHJfRJC4JrrppJ9Cqwq92FcjjHqc2VHp7491"
+  },
+  "subs": {
+    "id": "6405293094424452",
+    "permalink": "https://app.smartsheet.com/sheets/83P5mFrrvrRCXVhXv69hFqV2V339Qv375pqvvHX1"
+  },
+  "monitoring": {
+    "id": "4144937705885572",
+    "permalink": "https://app.smartsheet.com/sheets/R664Q9RrfVFX8Q48VwqwpphC947qq3FjPFF98q71"
+  },
+  "opps": {
+    "id": "521840733933444",
+    "permalink": "https://app.smartsheet.com/sheets/vPr33pjfVCJmCCcpHRpchWPmFX5rX7v434jJ3Cf1"
+  },
+  "templates": {
+    "id": "4864138569535364",
+    "permalink": "https://app.smartsheet.com/sheets/QG3x9hH9qrXGxm7w8Xw277hGvCqJGpFP9c88pjR1"
+  },
+  "epackages": {
+    "id": "2612338755850116",
+    "permalink": "https://app.smartsheet.com/sheets/XrrRmgprW7fGwwxQ2jw9X2Jj9Qm6fp5M94hJX7C1"
+  },
+  "advelig": {
+    "id": "5509861132685188",
+    "permalink": "https://app.smartsheet.com/sheets/3mg4jQ5JfwhwfFFmcGmFxf5Fx6G7Gx96jqPQCXC1"
+  },
+  "advances": {
+    "id": "7534560255627140",
+    "permalink": "https://app.smartsheet.com/sheets/9vRF7V64hv7QfM62Pm864PwRwMWgWF6pr8HrJRV1"
+  },
+  "recoup": {
+    "id": "7758461195734916",
+    "permalink": "https://app.smartsheet.com/sheets/pGGhVVf5V7mhMXHC96jHRxJFPrgVPjPFpjHjGVV1"
+  },
+  "meetings": {
+    "id": "3454135165996932",
+    "permalink": "https://app.smartsheet.com/sheets/RMP3FJ5MMxXgqFFF825pwJw6q33FhfWH8vpXwQq1"
+  },
+  "insurance": {
+    "id": "5247026314039172",
+    "permalink": "https://app.smartsheet.com/sheets/C4PJMRjRfvvJCFHMggg9XCjCJ74c89qg52q8q261"
+  },
+  "closeoutrec": {
+    "id": "6747928405430148",
+    "permalink": "https://app.smartsheet.com/sheets/qj5vm6mxqHJjXcMppfmrh785HqmX9GrMmq86j5C1"
+  },
+  "indirectcalc": {
+    "id": "7212643866857348",
+    "permalink": "https://app.smartsheet.com/sheets/3vmJjMHHRH632QFPRMFVHM2fMv3wXmjcg8VcWH81"
+  },
+  "activity": {
+    "id": "7957734793367428",
+    "permalink": "https://app.smartsheet.com/sheets/wW4M7PXgggwFQgVm2G8j7FWpHX95p4fJ8HQgfvr1"
+  },
+  "appusers": {
+    "id": "496586326232964",
+    "permalink": "https://app.smartsheet.com/sheets/8Mc7Wgr2fPm8CQMgXWwgPvRXvM2gXvjM6M5qRFq1"
+  },
+  "auditlog": {
+    "id": "6408660348784516",
+    "permalink": "https://app.smartsheet.com/sheets/QGMF8FPh7gQVq42MwJJfvmXjm5F4639W3V7fc9p1"
+  }
+}
