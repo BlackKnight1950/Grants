@@ -1,0 +1,33 @@
+name: Daily reminders
+# Wakes the app each weekday morning so it can send the reminder emails, even if the host was asleep.
+# Needs two repository secrets (Settings > Secrets and variables > Actions):
+#   APP_URL     the app's web address, for example https://grants-mheo.onrender.com
+#   CRON_TOKEN  the same value you set as CRON_TOKEN on the host (16+ random characters)
+# Reminders still stay off until a Grants Admin turns them on in Start Here > Reminders.
+on:
+  schedule:
+    - cron: "15 12 * * 1-5"   # 12:15 UTC = 6:15 AM Chicago in winter, 7:15 AM in summer
+  workflow_dispatch: {}
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wake the app and send today's digest
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_TOKEN: ${{ secrets.CRON_TOKEN }}
+        run: |
+          if [ -z "$APP_URL" ] || [ -z "$CRON_TOKEN" ]; then echo "APP_URL and CRON_TOKEN secrets are not set. Nothing to do."; exit 0; fi
+          # A sleeping host can take a minute to wake: ask it to wake first, then retry the digest.
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 60 "$APP_URL/healthz" || true)
+            [ "$code" = "200" ] && break
+            echo "Waiting for the app (attempt $i, status $code)"; sleep 20
+          done
+          for i in 1 2 3; do
+            code=$(curl -s -o out.json -w "%{http_code}" --max-time 120 -X POST -H "Authorization: Bearer $CRON_TOKEN" "$APP_URL/cron/digest" || true)
+            echo "Digest request status: $code"; cat out.json 2>/dev/null; echo
+            [ "$code" = "200" ] && exit 0
+            sleep 30
+          done
+          exit 1
