@@ -1,0 +1,75 @@
+# Render Blueprint for the Smartsheet edition. No database is needed: Smartsheet is the database.
+# In Render: New > Blueprint > choose this GitHub repository. Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: cch-grants-command-center
+    runtime: node
+    # "starter" keeps the service awake. A free web service sleeps after 15 idle minutes and wakes slowly.
+    plan: starter
+    # Keep this at ONE instance. The app caches Smartsheet data in memory and queues writes per sheet.
+    numInstances: 1
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: SMARTSHEET_ACCESS_TOKEN
+        sync: false   # Render will ask you for this. Paste the Smartsheet API token.
+      - key: SMARTSHEET_API_BASE
+        value: https://api.smartsheet.com/2.0   # Smartsheet Gov: https://api.smartsheetgov.com/2.0
+      - key: POLL_SECONDS
+        value: "20"
+      # Sign-in. Leave AUTH_MODE as open until you are ready, then set it to accounts and fill the three BOOTSTRAP values once.
+      - key: SMARTSHEET_FOLDER_ID
+        value: "8534282714015620"
+      - key: AUTH_MODE
+        value: open
+      - key: SESSION_SECRET
+        generateValue: true   # Render makes a random secret. Needed when AUTH_MODE=accounts.
+      - key: BOOTSTRAP_ADMIN_EMAIL
+        sync: false
+      - key: BOOTSTRAP_ADMIN_NAME
+        sync: false
+      - key: BOOTSTRAP_ADMIN_PASSWORD
+        sync: false
+      # Reminders and security. Everything below is optional; the app says in Start Here > Reminders and Admin > Audit & Security what is missing.
+      - key: APP_URL
+        sync: false   # The app's own web address, used for links in reminder emails, for example https://grants-mheo.onrender.com
+      - key: MAIL_WEBHOOK_URL
+        sync: false   # A Power Automate "When an HTTP request is received" flow that sends the email. Or use the SMTP_* values instead.
+      - key: MAIL_WEBHOOK_TOKEN
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_SECURE
+        sync: false
+      - key: CRON_TOKEN
+        sync: false   # 16+ random characters. Lets the GitHub "Daily reminders" workflow wake the app each morning.
+      - key: CAL_SECRET
+        sync: false   # Optional. The calendar links use SESSION_SECRET when this is empty.
+      - key: SESSION_IDLE_MINUTES
+        value: "60"   # Sign in again after this many minutes without use (5 to 480)
+      - key: API_RATE_PER_MINUTE
+        value: "1500"
+      # Help assistant (the chat box in the lower right). Optional. The key is a secret: set it here, never in the repository or the app.
+      - key: ANTHROPIC_API_KEY
+        sync: false   # Or CHAT_API_KEY. Leave empty and the assistant stays off.
+      - key: CHAT_PROVIDER
+        sync: false   # "anthropic" (default) or "openai" (any OpenAI-style service)
+      - key: CHAT_MODEL
+        sync: false
+      - key: CHAT_API_BASE
+        sync: false
+      - key: CHAT_DAILY_LIMIT
+        value: "50"   # Questions per person per day (5 to 500)

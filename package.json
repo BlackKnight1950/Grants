@@ -1,0 +1,23 @@
+{
+  "name": "cch-grants-command-center",
+  "version": "2.0.0",
+  "description": "Grants Command Center for Cook County Health. Smartsheet is the database.",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "setup": "node scripts/setup.js",
+    "doctor": "node scripts/doctor.js",
+    "demo": "node scripts/dev-mock.js",
+    "test": "node test/smoke.js && node test/policy.js && node test/forms.js && node test/compliance.js && node test/finance.js && node test/notify.js && node test/security.js && node test/chat.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "jszip": "^3.10.2",
+    "nodemailer": "^11.1.0",
+    "pdf-lib": "^1.17.1"
+  }
+}
